@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمنيتك في 2027 - تهنئة خولة</title>
+<meta name="claude:search" content="بوصلة أهداف العام الجديد 2027 من خولة محل عين. سبعة أسئلة تكشف أسلوبك في تحقيق أهدافك، ثم تظهر التهنئة مع الألعاب النارية.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#4a1d7a,#1b1148 50%,#070b24) fixed #070b24;color:#fff;font-family:Tajawal,Tahoma,sans-serif;text-align:center}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:520px;margin:0 auto;padding:22px 16px 50px}
+section{display:none}section.on{display:block;animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+h1{font-family:'Aref Ruqaa',serif;font-size:clamp(34px,10vw,50px);color:#ffd45a;margin:8px 0;line-height:1.5}
+h2{font-size:24px;margin:6px 0;color:#ffd45a}
+p{font-size:18px;line-height:1.9;margin:10px 0}
+.btn{font:900 20px Tajawal,Tahoma,sans-serif;border:0;border-radius:40px;padding:14px 34px;margin:8px 4px;background:linear-gradient(#ffe58a,#f5a81c);color:#3a2000;cursor:pointer}
+.ghost{background:none;border:2px solid #ffd45a;color:#fff;font-size:16px;padding:10px 22px}
+.steps{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.steps i{width:54px;height:8px;border-radius:4px;background:#ffffff30}.steps i.done{background:#2ee68a}
+.q{display:block;width:100%;margin:12px 0;padding:16px;border-radius:18px;border:2px solid #ffffff40;background:#ffffff14;color:#fff;font:700 19px Tajawal,Tahoma,sans-serif;cursor:pointer;text-align:right}.q:hover,.q.sel{background:#ffd45a;color:#2a1650}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:16px}.bar span{width:62px;text-align:right}.bar u{flex:1;height:10px;border-radius:5px;background:#ffffff25;overflow:hidden}.bar i{display:block;height:100%;background:#ffd45a}.bar b{width:44px}.deep{margin-bottom:12px}
+.res{font-size:80px;line-height:1.3}input{width:100%;max-width:320px;padding:13px;border-radius:30px;border:2px solid #ffd45a;font:700 18px Tajawal,sans-serif;text-align:center;margin:8px 0}
+#arena,#balloons{position:relative;height:420px;border-radius:22px;background:#ffffff12;border:2px solid #ffffff30;overflow:hidden;touch-action:manipulation}
+.obj{position:absolute;border:0;background:none;padding:6px;font-size:44px;cursor:pointer;line-height:1}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.tile{aspect-ratio:3/4;border-radius:14px;border:2px solid #ffd45a;background:linear-gradient(135deg,#6b2fb3,#2b1a6b);font-size:36px;color:#ffd45a;cursor:pointer}
+.tile.up{background:#fff8e0}
+.bal{position:absolute;width:76px;height:94px;border:0;border-radius:50%;font:900 40px Tajawal,sans-serif;color:#fff;cursor:pointer}
+.bal::after{content:"";position:absolute;left:37px;top:93px;width:2px;height:30px;background:#ffffff80}
+.letter{background:#fffaf0;color:#2a1650;border-radius:22px;border:3px solid #e8b52c;padding:24px 18px;margin-top:10px}
+.letter p{font-size:18px;font-weight:500}
+.wish{font-family:'Aref Ruqaa',serif;font-size:28px;color:#c8102e;line-height:1.8}
+.name{font-family:'Aref Ruqaa',serif;font-size:36px;color:#006233;line-height:1.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<section id="s0" class="on">
+<h1>بوصلة أهدافك 2027 🧭</h1>
+<p>سبعة أسئلة في دقيقتين، تكشف <b>أسلوبك في تحقيق أهدافك</b> وتقترح عليك خطوتك الأولى</p>
+<div class="res" aria-hidden="true">🧭</div>
+<input id="who" placeholder="اكتب اسمك (اختياري)" aria-label="اسمك" maxlength="30">
+<div><button class="btn" id="start">ابدأ رسم بوصلتك</button></div>
+</section>
+
+<section id="s1">
+<p id="count"></p>
+<h2 id="question"></h2>
+<div id="answers"></div>
+</section>
+
+<section id="s2">
+<div class="res" id="icon"></div>
+<p id="hello"></p>
+<h1 id="title"></h1>
+<p id="desc"></p>
+<div id="bars"></div>
+<p id="second"></p>
+<div class="letter deep"><p><b>✨ قوتك:</b> <span id="power"></span></p><p><b>🪞 انتبه:</b> <span id="watch"></span></p></div>
+<div class="letter"><p style="margin:0"><b>🧭 خطوتك الأولى في 2027:</b> <span id="mine"></span></p></div>
+<button class="btn" id="open">افتح رسالة خولة 💌</button>
+<button class="btn ghost" id="copy">انسخ نتيجتي</button>
+<p id="copied" aria-live="polite"></p>
+</section>
+
+<section id="s3">
+<div class="res" aria-hidden="true">🎉🥳🎊</div>
+<h1>2027.. صفحة جديدة وأحلام جديدة</h1>
+<div class="letter">
+<p>كل عام وأنت بخير 🤍</p>
+<p>مع إشراقة 2027، أهديك من القلب أصدق التهاني وأجمل الأمنيات.</p>
+<p>أتمنى لك عامًا تزهر فيه أحلامك، وتُستجاب فيه دعواتك، وتتحقق فيه أهدافك هدفًا بعد هدف.</p>
+<p>أسأل الله أن يمنحك صحة لا تغيب، وطمأنينة تسكن قلبك، وبركة في رزقك، ونجاحًا يرافق خطواتك.</p>
+<p>وأن يحفظ جزائرنا الحبيبة، ويديم عليها الأمن والأمان والاستقرار.</p>
+<p>شكرًا لأنك جزء من حكايتي.</p>
+<div class="wish">عامك سعيد، وأيامك أجمل ✨</div>
+<p style="margin-bottom:0">مع محبتي،</p>
+<div class="name">خولة محل عين</div>
+</div>
+<button class="btn" id="boom">ألعاب نارية 🎆</button>
+<button class="btn ghost" id="again">أعد اللعبة</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=n=>Math.random()*n;
+let stage=0,type=0,score=[],step=0,until=0;
+function go(n){
+  stage=n;document.querySelectorAll('section').forEach((x,i)=>x.classList.toggle('on',i===n));scrollTo(0,0);
+  if(n===3){until=performance.now()+7000;win()}
+}
+/* صوت */
+let ac;
+function tone(f,d=.2,delay=0){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+const win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.4,i*.12));
+
+/* ترتيب الإجابات: النجاح، المحبة، المغامرة، السكينة */
+const Q=[
+ ['لديك هدف كبير لعام 2027. ما أول ما تفعله؟',['أرسم صورة واضحة للنتيجة وأقسّمها إلى مراحل','أبحث عمّن يشاركني الطريق ويستفيد منه','أبدأ بخطوة صغيرة اليوم وأصحح في الطريق','أتأكد أنه ينسجم مع قيمي وبقية حياتي']],
+ ['مُنحت ساعة إضافية كل يوم طوال العام. أين تستثمرها؟',['في مهارة ترفع مستواي المهني','مع أشخاص يستحقون حضوري الكامل','في مشروع أو فكرة لم أجرّبها بعد','في صحتي وصفاء ذهني']],
+ ['تعثّر هدفك في منتصف العام. كيف تتصرف؟',['أراجع الخطة والأرقام وأعدّل المسار','أستشير من أثق بخبرتهم','أجرّب طريقة مختلفة تمامًا','أتوقف قليلًا لأستعيد طاقتي ثم أعود']],
+ ['أي إنجاز يمنحك أكبر قدر من الفخر في ديسمبر 2027؟',['هدف طموح تحقق بالكامل','شخص تغيّرت حياته للأفضل بسببي','مبادرة لم يسبقني إليها أحد ممن حولي','حياة متزنة دون أن أخسر نفسي']],
+ ['في فريق العمل، ما القيمة التي تضيفها؟',['أوضّح الاتجاه وأحدد الأولويات','أبني الثقة وأقرّب وجهات النظر','أطرح الأفكار وأحرّك الركود','أحافظ على الهدوء عند الضغط']],
+ ['ما الذي تريد التخلي عنه في 2027؟',['العمل دون أولويات واضحة','الانشغال عن الأشخاص المهمين','انتظار الظروف المثالية','الرغبة في إرضاء الجميع']],
+ ['اختر عنوانًا لفصل 2027 من كتاب حياتك',['«عام الإنجاز»','«عام الأثر»','«عام البدايات»','«عام التوازن»']]
+];
+/* لكل أسلوب: نقطة القوة، ما ينبغي الانتباه له */
+const X=[
+ ['تفكير منظم وقدرة على تحويل الطموح إلى خطة قابلة للتنفيذ.','لا تجعل الخطة المثالية تؤخر البداية، واترك مساحة للمرونة.'],
+ ['ذكاء في بناء العلاقات، ونجاحك يرفع من حولك معك.','خصص لأهدافك الشخصية وقتًا محميًّا، فلا تذوب في أولويات غيرك.'],
+ ['جرأة على البدء وسرعة في التعلم من التجربة.','اختر مبادرات أقل وأكملها، فقيمة الفكرة في ثمرتها.'],
+ ['نضج في ترتيب الأولويات وثبات يحميك من الإنهاك.','لا تدع الحذر يمنعك من تحدٍّ يستحق الخروج من منطقة الراحة.']
+];
+const R=[
+ ['🎯','أنت صاحب الرؤية','تعرف إلى أين تمضي، وتبني نجاحك بخطوات محسوبة.','اكتب ثلاثة أهداف فقط للعام، وحدد لكل منها موعدًا ومقياسًا للنجاح.'],
+ ['🤝','أنت صانع الأثر','ترى النجاح في ما يبقى في حياة الناس.','اختر شخصًا تدعمه أو مبادرة تخدم من حولك، وحدد لها موعدًا شهريًا.'],
+ ['🚀','أنت رائد المبادرة','تسبق إلى الفكرة وتفتح الطريق لغيرك.','اختر فكرة واحدة ونفّذ نسخة مصغرة منها خلال الثلاثين يومًا الأولى.'],
+ ['⚖️','أنت حكيم التوازن','تنجح دون أن تخسر صحتك ومن تحب.','احجز في أسبوعك وقتًا ثابتًا لصحتك وعائلتك، وعامله كموعد مهم.']
+];
+function ask(){
+  const [q,opts]=Q[step];$('count').textContent='السؤال '+(step+1)+' من '+Q.length;$('question').textContent=q;
+  const box=$('answers');box.innerHTML='';const order=[0,1,2,3].sort(()=>Math.random()-.5);
+  order.forEach((i,pos)=>{const b=document.createElement('button');b.className='q';b.textContent=opts[i];
+    b.onclick=()=>{if(box.dataset.lock)return;box.dataset.lock=1;b.classList.add('sel');score[i]++;tone(600+i*90,.2);
+      setTimeout(()=>{delete box.dataset.lock;if(++step<Q.length)ask();else result(i)},350)};
+    box.append(b)});
+}
+function result(lastPick){
+  const max=Math.max(...score);type=score[lastPick]===max?lastPick:score.indexOf(max);
+  const [ic,t,d,w]=R[type],n=$('who').value.trim();
+  $('icon').textContent=ic;$('title').textContent=t;$('desc').textContent=d;$('mine').textContent=w;
+  const other=score.map((v,i)=>[v,i]).filter(x=>x[1]!==type&&x[0]>0).sort((a,b)=>b[0]-a[0])[0];
+  $('power').textContent=X[type][0];$('watch').textContent=X[type][1];
+  $('second').textContent=other?'ويدعمك أيضًا أسلوب «'+R[other[1]][1].replace('أنت ','')+'» '+R[other[1]][0]:'أسلوبك واضح ومتّسق تمامًا.';
+  $('bars').innerHTML=['الرؤية','الأثر','المبادرة','التوازن'].map((n,i)=>{const pc=Math.round(score[i]/Q.length*100);return '<div class="bar"><span>'+n+'</span><u><i style="width:'+pc+'%"></i></u><b>'+pc+'%</b></div>'}).join('');
+  $('hello').textContent=(n?n+'، ':'')+'هذه بوصلتك لعام 2027:';$('copied').textContent='';
+  go(2);win();burst(innerWidth/2,innerHeight/4);
+}
+/* الألعاب النارية */
+const sky=$('sky'),c=sky.getContext('2d');let parts=[],last=0;
+function size(){sky.width=innerWidth;sky.height=innerHeight}addEventListener('resize',size);size();
+function burst(x,y){if(calm)return;const col=['#ff4d6d','#2ee68a','#fff','#ffd45a','#5fd0ff'][rnd(5)|0];for(let i=0;i<60;i++){const g=i*Math.PI/30,v=1+rnd(4);parts.push({x,y,vx:Math.cos(g)*v,vy:Math.sin(g)*v,l:1,col})}}
+function frame(t){
+  c.clearRect(0,0,sky.width,sky.height);
+  if(t<until&&t-last>400){burst(rnd(sky.width),rnd(sky.height*.6));tone(100+rnd(80),.3);last=t}
+  parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.l-=.014;if(p.l<=0)return false;c.globalAlpha=p.l;c.fillStyle=p.col;c.fillRect(p.x,p.y,3,3);return true});
+  c.globalAlpha=1;requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+$('start').onclick=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}score=[0,0,0,0];step=0;go(1);ask()};
+$('open').onclick=()=>go(3);
+$('copy').onclick=async()=>{const text='بوصلتي لعام 2027: '+R[type][1].replace('أنت ','')+' '+R[type][0]+' .. فما هي بوصلتك؟';try{await navigator.clipboard.writeText(text);$('copied').textContent='تم النسخ ✔'}catch(e){$('copied').textContent=text}};
+$('again').onclick=()=>{until=0;go(0)};
+$('boom').onclick=()=>{until=performance.now()+5000};
+</script>
+</body>
+</html>
